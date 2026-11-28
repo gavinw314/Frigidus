@@ -10,6 +10,7 @@ import dev.frigidus.temperature.environment.BiomeTemperature;
 import dev.frigidus.temperature.environment.TimeTemperature;
 import dev.frigidus.temperature.environment.WaterTemperature;
 import dev.frigidus.temperature.environment.WeatherTemperature;
+import dev.frigidus.temperature.insulation.InsulationCalculator;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -125,7 +126,7 @@ public final class TemperatureTicker {
                 blocks.heating(),
                 blocks.nearbyCooling(),
                 blocks.contactCooling(),
-                0.0
+                InsulationCalculator.calculate(player)
         );
     }
 }

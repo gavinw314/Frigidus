@@ -3,6 +3,7 @@ package dev.frigidus;
 
 import dev.frigidus.command.FrigidusCommands;
 import dev.frigidus.command.TemperatureDebugCommand;
+import dev.frigidus.compat.CompatibilityManager;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.event.PlayerTemperatureEvents;
 import dev.frigidus.temperature.engine.TemperatureTicker;
@@ -13,13 +14,16 @@ import org.slf4j.LoggerFactory;
 public final class Frigidus implements ModInitializer {
 
 	public static final String MOD_ID = "frigidus";
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	public static final Logger LOGGER =
+			LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Initializing Frigidus");
 
 		ConfigManager.initialize();
+		CompatibilityManager.initialize();
 		PlayerTemperatureEvents.register();
 		FrigidusCommands.register();
 		TemperatureDebugCommand.register();
