@@ -44,9 +44,8 @@ public final class ServerUtilityCommands {
     }
 
     private static int help(ServerCommandSource source) {
-        header(source, "Frigidus Commands");
 
-        header(source, "Player Commands");
+        header(source, "Frigidus Player Commands");
 
         command(
                 source,
@@ -138,7 +137,6 @@ public final class ServerUtilityCommands {
     }
 
     private static int status(ServerCommandSource source) {
-        header(source, "Frigidus Server Status");
 
         String version = FabricLoader.getInstance()
                 .getModContainer(Frigidus.MOD_ID)
@@ -152,7 +150,7 @@ public final class ServerUtilityCommands {
         ConfigManager.ConfigSnapshot config =
                 ConfigManager.get();
 
-        header(source, "System");
+        header(source, "Frigidus Server Status");
 
         field(source, "Mod version", version);
         state(source, "Temperature system", config.general().enabled);

@@ -34,9 +34,8 @@ public final class ClientDebugCommand {
     }
 
     private static int execute(FabricClientCommandSource source) {
-        header(source, "=== Frigidus Client Debug ===");
 
-        header(source, "=== Synchronization ===");
+        header(source, "=== Frigidus Client Sync Debug ===");
 
         field(
                 source,
