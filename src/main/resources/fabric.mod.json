@@ -5,7 +5,12 @@
 	"name": "Frigidus",
 	"description": "A highly configurable cold survival system for Minecraft (FABRIC).",
 	"authors": [
-		"Frigidus Contributors"
+		{
+			"name": "Gavinw314 (BedrockBreaker7)",
+			"contact": {
+				"homepage": "https://github.com/gavinw314"
+			}
+		}
 	],
 	"contact": {
 		"homepage": "https://github.com/gavinw314/Frigidus",
