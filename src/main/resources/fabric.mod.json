@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "frigidus",
+	"version": "${version}",
+	"name": "Frigidus",
+	"description": "A highly configurable cold survival system for Minecraft (FABRIC).",
+	"authors": [
+		"Frigidus Contributors"
+	],
+	"contact": {
+		"homepage": "https://github.com/gavinw314/Frigidus",
+		"sources": "https://github.com/gavinw314/Frigidus",
+		"issues": "https://github.com/gavinw314/Frigidus/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/frigidus/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.frigidus.Frigidus"
+		],
+		"client": [
+			"dev.frigidus.client.FrigidusClient"
+		]
+	},
+	"mixins": [
+		"frigidus.mixins.json",
+		{
+			"config": "frigidus.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
