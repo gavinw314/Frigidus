@@ -1,0 +1,35 @@
+package dev.frigidus.client.config;
+
+public final class ClientConfig {
+
+    public int configVersion = 1;
+
+    public HudConfig hud = new HudConfig();
+    public ScreenEffectsConfig screenEffects = new ScreenEffectsConfig();
+
+    public static final class HudConfig {
+
+        public boolean enabled = true;
+        public boolean autoHide = true;
+        public boolean showWhenCooling = true;
+
+        public double hideAboveWarmth = 80.0;
+        public double scale = 1.0;
+
+        public int offsetX = 0;
+        public int offsetY = 0;
+        public int fadeTicks = 10;
+    }
+
+    public static final class ScreenEffectsConfig {
+
+        public boolean enabled = true;
+
+        public double startBelowWarmth = 60.0;
+        public double maximumOpacity = 0.10;
+
+        public boolean vignette = true;
+        public boolean frost = true;
+        public boolean colorTint = false;
+    }
+}
