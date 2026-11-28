@@ -28,7 +28,7 @@ public final class ClientConfig {
         public boolean enabled = true;
 
         public double startBelowWarmth = 60.0;
-        public double maximumOpacity = 0.10;
+        public double maximumOpacity = 0.6;
 
         public boolean vignette = true;
         public boolean frost = true;
