@@ -7,6 +7,7 @@ import dev.frigidus.compat.CompatibilityManager;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.event.PlayerTemperatureEvents;
 import dev.frigidus.temperature.engine.TemperatureTicker;
+import dev.frigidus.temperature.punishment.PunishmentTicker;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,11 +24,16 @@ public final class Frigidus implements ModInitializer {
 		LOGGER.info("Initializing Frigidus");
 
 		ConfigManager.initialize();
+
 		CompatibilityManager.initialize();
+
 		PlayerTemperatureEvents.register();
+
 		FrigidusCommands.register();
 		TemperatureDebugCommand.register();
+
 		TemperatureTicker.register();
+		PunishmentTicker.register();
 
 		LOGGER.info("Frigidus initialized successfully");
 	}

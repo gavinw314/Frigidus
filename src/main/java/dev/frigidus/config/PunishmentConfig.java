@@ -163,7 +163,7 @@ public final class PunishmentConfig {
 
         public boolean ambient = false;
         public boolean showParticles = false;
-        public boolean showIcon = true;
+        public boolean showIcon = false;
 
         public EffectRule() {
         }

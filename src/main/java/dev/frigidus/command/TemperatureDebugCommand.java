@@ -304,6 +304,14 @@ public final class TemperatureDebugCommand {
                         + " ticks"
         );
 
+        PunishmentDebugInfo.append(
+                player,
+                message -> source.sendFeedback(
+                        () -> message,
+                        false
+                )
+        );
+
         return 1;
     }
 
