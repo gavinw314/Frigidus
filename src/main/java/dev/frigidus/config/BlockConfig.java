@@ -11,12 +11,6 @@ public final class BlockConfig {
     public HeatingConfig heating = new HeatingConfig();
     public CoolingConfig cooling = new CoolingConfig();
 
-    public enum DistanceFalloff {
-        NONE,
-        LINEAR,
-        QUADRATIC
-    }
-
     public static final class HeatingConfig {
 
         public boolean enabled = true;
@@ -27,8 +21,6 @@ public final class BlockConfig {
         public double heatPerLightLevel = 0.5;
         public double defaultMultiplier = 1.0;
         public double maximumCombinedHeat = 60.0;
-
-        public DistanceFalloff distanceFalloff = DistanceFalloff.LINEAR;
 
         public Map<String, HeatRule> overrides = new LinkedHashMap<>();
 
@@ -48,8 +40,6 @@ public final class BlockConfig {
 
         public double maximumNearbyCooling = 40.0;
         public double maximumContactCooling = 25.0;
-
-        public DistanceFalloff distanceFalloff = DistanceFalloff.LINEAR;
 
         public Map<String, ColdRule> overrides = new LinkedHashMap<>();
 

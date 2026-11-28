@@ -110,8 +110,6 @@ public final class ConfigValidator {
         nonNegative("blocks.heating.maximumCombinedHeat",
                 config.heating.maximumCombinedHeat);
 
-        requireObject("blocks.heating.distanceFalloff",
-                config.heating.distanceFalloff);
 
         requireObject("blocks.heating.overrides",
                 config.heating.overrides);
@@ -132,8 +130,6 @@ public final class ConfigValidator {
         nonNegative("blocks.cooling.maximumContactCooling",
                 config.cooling.maximumContactCooling);
 
-        requireObject("blocks.cooling.distanceFalloff",
-                config.cooling.distanceFalloff);
 
         requireObject("blocks.cooling.overrides",
                 config.cooling.overrides);

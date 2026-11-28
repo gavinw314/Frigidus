@@ -4,6 +4,8 @@ package dev.frigidus.temperature.engine;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.config.GeneralConfig;
 import dev.frigidus.temperature.TemperatureManager;
+import dev.frigidus.temperature.block.BlockRuleResolver;
+import dev.frigidus.temperature.block.BlockTemperatureScanner;
 import dev.frigidus.temperature.environment.BiomeTemperature;
 import dev.frigidus.temperature.environment.TimeTemperature;
 import dev.frigidus.temperature.environment.WaterTemperature;
@@ -38,8 +40,23 @@ public final class TemperatureTicker {
                         )
         );
 
+        ServerLifecycleEvents.SERVER_STARTED.register(
+                server -> BlockRuleResolver.clearCache()
+        );
+
         ServerLifecycleEvents.SERVER_STOPPED.register(
-                server -> LAST_UPDATE_TICKS.clear()
+                server -> {
+                    LAST_UPDATE_TICKS.clear();
+                    BlockRuleResolver.clearCache();
+                }
+        );
+
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
+                (server, resourceManager, success) -> {
+                    if (success) {
+                        BlockRuleResolver.clearCache();
+                    }
+                }
         );
     }
 
@@ -96,15 +113,18 @@ public final class TemperatureTicker {
     public static TemperatureCalculation calculateTemperature(
             ServerPlayerEntity player
     ) {
+        BlockTemperatureScanner.Result blocks =
+                BlockTemperatureScanner.scan(player);
+
         return new TemperatureCalculation(
                 BiomeTemperature.calculate(player),
                 WeatherTemperature.calculate(player),
                 TimeTemperature.calculate(player),
                 WaterTemperature.calculateWaterCooling(player),
                 WaterTemperature.calculateWetnessCooling(player),
-                0.0,
-                0.0,
-                0.0,
+                blocks.heating(),
+                blocks.nearbyCooling(),
+                blocks.contactCooling(),
                 0.0
         );
     }
