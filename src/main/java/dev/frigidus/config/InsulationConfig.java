@@ -14,6 +14,7 @@ public final class InsulationConfig {
     public boolean enableExternalEquipmentProviders = true;
 
     public double defaultArmorInsulation = 1.0;
+    public double insulationMultiplier = 1.5;
     public double maximumInsulation = 80.0;
 
     public Map<String, Double> items = new LinkedHashMap<>();

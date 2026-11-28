@@ -153,6 +153,13 @@ public final class ConfigValidator {
         requireObject("insulation", config);
         validateVersion("insulation", config.configVersion);
 
+        range(
+                "insulation.insulationMultiplier",
+                config.insulationMultiplier,
+                0.0,
+                10.0
+        );
+
         range("insulation.defaultArmorInsulation",
                 config.defaultArmorInsulation, 0, 100);
 
