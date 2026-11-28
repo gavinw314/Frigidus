@@ -1,7 +1,9 @@
 
 package dev.frigidus;
 
+import dev.frigidus.command.FrigidusCommands;
 import dev.frigidus.config.ConfigManager;
+import dev.frigidus.event.PlayerTemperatureEvents;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +18,8 @@ public final class Frigidus implements ModInitializer {
 		LOGGER.info("Initializing Frigidus");
 
 		ConfigManager.initialize();
+		PlayerTemperatureEvents.register();
+		FrigidusCommands.register();
 
 		LOGGER.info("Frigidus initialized successfully");
 	}
