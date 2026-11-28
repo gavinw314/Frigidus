@@ -9,6 +9,8 @@ public final class ClientConfig {
 
     public static final class HudConfig {
 
+        public String style = "glass_thermometer";
+
         public boolean enabled = true;
         public boolean autoHide = true;
         public boolean showWhenCooling = true;

@@ -3,10 +3,14 @@ package dev.frigidus.client;
 import dev.frigidus.Frigidus;
 import dev.frigidus.client.command.ClientDebugCommand;
 import dev.frigidus.client.config.ClientConfigManager;
+import dev.frigidus.client.hud.HudAnimation;
+import dev.frigidus.client.hud.TemperatureHud;
 import dev.frigidus.client.network.ClientTemperatureSync;
 import dev.frigidus.client.temperature.ClientTemperatureData;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 
 public class FrigidusClient implements ClientModInitializer {
 
@@ -18,17 +22,33 @@ public class FrigidusClient implements ClientModInitializer {
 		ClientTemperatureSync.register();
 		ClientDebugCommand.register();
 
+		HudRenderCallback.EVENT.register(
+				new TemperatureHud()
+		);
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.player == null || client.world == null) {
 				ClientTemperatureData.reset();
+				HudAnimation.reset();
 				return;
 			}
 
 			if (!client.isPaused()) {
 				ClientTemperatureData.tick();
+				HudAnimation.tick(client);
 			}
 		});
 
-		Frigidus.LOGGER.info("Frigidus client initialized successfully");
+		ClientPlayConnectionEvents.INIT.register(
+				(handler, client) -> HudAnimation.reset()
+		);
+
+		ClientPlayConnectionEvents.DISCONNECT.register(
+				(handler, client) -> HudAnimation.reset()
+		);
+
+		Frigidus.LOGGER.info(
+				"Frigidus client initialized successfully"
+		);
 	}
 }
