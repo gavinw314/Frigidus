@@ -4,6 +4,10 @@ package dev.frigidus.temperature.engine;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.config.GeneralConfig;
 import dev.frigidus.temperature.TemperatureManager;
+import dev.frigidus.temperature.environment.BiomeTemperature;
+import dev.frigidus.temperature.environment.TimeTemperature;
+import dev.frigidus.temperature.environment.WaterTemperature;
+import dev.frigidus.temperature.environment.WeatherTemperature;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -18,19 +22,6 @@ public final class TemperatureTicker {
 
     private static final Map<UUID, Integer> LAST_UPDATE_TICKS =
             new HashMap<>();
-
-    private static final TemperatureCalculation TEST_CALCULATION =
-            new TemperatureCalculation(
-                    50.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0
-            );
 
     private TemperatureTicker() {
     }
@@ -70,6 +61,8 @@ public final class TemperatureTicker {
                 continue;
             }
 
+            WaterTemperature.tickWetness(player);
+
             int lastUpdate = LAST_UPDATE_TICKS.computeIfAbsent(
                     uuid,
                     ignored -> currentTick
@@ -100,9 +93,19 @@ public final class TemperatureTicker {
         }
     }
 
-    private static TemperatureCalculation calculateTemperature(
+    public static TemperatureCalculation calculateTemperature(
             ServerPlayerEntity player
     ) {
-        return TEST_CALCULATION;
+        return new TemperatureCalculation(
+                BiomeTemperature.calculate(player),
+                WeatherTemperature.calculate(player),
+                TimeTemperature.calculate(player),
+                WaterTemperature.calculateWaterCooling(player),
+                WaterTemperature.calculateWetnessCooling(player),
+                0.0,
+                0.0,
+                0.0,
+                0.0
+        );
     }
 }

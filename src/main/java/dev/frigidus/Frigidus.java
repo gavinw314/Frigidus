@@ -2,6 +2,7 @@
 package dev.frigidus;
 
 import dev.frigidus.command.FrigidusCommands;
+import dev.frigidus.command.TemperatureDebugCommand;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.event.PlayerTemperatureEvents;
 import dev.frigidus.temperature.engine.TemperatureTicker;
@@ -21,6 +22,7 @@ public final class Frigidus implements ModInitializer {
 		ConfigManager.initialize();
 		PlayerTemperatureEvents.register();
 		FrigidusCommands.register();
+		TemperatureDebugCommand.register();
 		TemperatureTicker.register();
 
 		LOGGER.info("Frigidus initialized successfully");
