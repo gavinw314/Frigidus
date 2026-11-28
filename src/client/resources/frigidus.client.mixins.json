@@ -3,7 +3,9 @@
 	"package": "dev.frigidus.client.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
-		"InGameHudMixin"
+		"InGameHudMixin",
+		"ClientCommandTreeMixin",
+		"ClientCommandRoutingMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

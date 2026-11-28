@@ -1,7 +1,9 @@
 package dev.frigidus.client;
 
 import dev.frigidus.Frigidus;
+import dev.frigidus.client.command.ClientConfigCommands;
 import dev.frigidus.client.command.ClientDebugCommand;
+import dev.frigidus.client.command.ClientUtilityCommands;
 import dev.frigidus.client.config.ClientConfigManager;
 import dev.frigidus.client.hud.HudAnimation;
 import dev.frigidus.client.hud.TemperatureHud;
@@ -19,12 +21,14 @@ public class FrigidusClient implements ClientModInitializer {
 		Frigidus.LOGGER.info("Initializing Frigidus client");
 
 		ClientConfigManager.initialize();
-		ClientTemperatureSync.register();
-		ClientDebugCommand.register();
 
-		HudRenderCallback.EVENT.register(
-				new TemperatureHud()
-		);
+		ClientTemperatureSync.register();
+
+		ClientDebugCommand.register();
+		ClientConfigCommands.register();
+		ClientUtilityCommands.register();
+
+		HudRenderCallback.EVENT.register(new TemperatureHud());
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.player == null || client.world == null) {
@@ -47,8 +51,6 @@ public class FrigidusClient implements ClientModInitializer {
 				(handler, client) -> HudAnimation.reset()
 		);
 
-		Frigidus.LOGGER.info(
-				"Frigidus client initialized successfully"
-		);
+		Frigidus.LOGGER.info("Frigidus client initialized successfully");
 	}
 }

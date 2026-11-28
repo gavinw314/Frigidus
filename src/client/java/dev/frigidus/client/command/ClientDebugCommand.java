@@ -19,11 +19,14 @@ public final class ClientDebugCommand {
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register(
                 (dispatcher, registryAccess) -> dispatcher.register(
-                        ClientCommandManager.literal("frigidusclient")
+                        ClientCommandManager.literal("frigidus")
                                 .then(
-                                        ClientCommandManager.literal("debug")
-                                                .executes(context ->
-                                                        execute(context.getSource())
+                                        ClientCommandManager.literal("client")
+                                                .then(
+                                                        ClientCommandManager.literal("debug")
+                                                                .executes(context ->
+                                                                        execute(context.getSource())
+                                                                )
                                                 )
                                 )
                 )

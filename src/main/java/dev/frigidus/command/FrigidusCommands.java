@@ -1,4 +1,3 @@
-
 package dev.frigidus.command;
 
 import com.mojang.brigadier.arguments.DoubleArgumentType;
@@ -27,7 +26,6 @@ public final class FrigidusCommands {
                 (dispatcher, registryAccess, environment) ->
                         dispatcher.register(
                                 literal("frigidus")
-                                        .requires(source -> source.hasPermissionLevel(2))
 
                                         .then(literal("temperature")
 
@@ -37,6 +35,7 @@ public final class FrigidusCommands {
                                                                 List.of(context.getSource().getPlayerOrThrow())
                                                         ))
                                                         .then(argument("players", EntityArgumentType.players())
+                                                                .requires(source -> source.hasPermissionLevel(2))
                                                                 .executes(context -> getWarmth(
                                                                         context.getSource(),
                                                                         EntityArgumentType.getPlayers(context, "players")
@@ -45,6 +44,7 @@ public final class FrigidusCommands {
                                                 )
 
                                                 .then(literal("set")
+                                                        .requires(source -> source.hasPermissionLevel(2))
                                                         .then(argument("warmth", DoubleArgumentType.doubleArg(0, 100))
                                                                 .executes(context -> setWarmth(
                                                                         context.getSource(),
@@ -62,6 +62,7 @@ public final class FrigidusCommands {
                                                 )
 
                                                 .then(literal("add")
+                                                        .requires(source -> source.hasPermissionLevel(2))
                                                         .then(argument("amount", DoubleArgumentType.doubleArg(-100, 100))
                                                                 .executes(context -> addWarmth(
                                                                         context.getSource(),
@@ -79,6 +80,7 @@ public final class FrigidusCommands {
                                                 )
 
                                                 .then(literal("reset")
+                                                        .requires(source -> source.hasPermissionLevel(2))
                                                         .executes(context -> resetWarmth(
                                                                 context.getSource(),
                                                                 List.of(context.getSource().getPlayerOrThrow())
@@ -93,6 +95,7 @@ public final class FrigidusCommands {
                                         )
 
                                         .then(literal("reload")
+                                                .requires(source -> source.hasPermissionLevel(2))
                                                 .executes(context -> reload(
                                                         context.getSource()
                                                 ))

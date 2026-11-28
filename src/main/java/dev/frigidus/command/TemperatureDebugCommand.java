@@ -1,4 +1,3 @@
-
 package dev.frigidus.command;
 
 import dev.frigidus.config.ConfigManager;
@@ -33,10 +32,10 @@ public final class TemperatureDebugCommand {
                 (dispatcher, registryAccess, environment) ->
                         dispatcher.register(
                                 literal("frigidus")
-                                        .requires(source ->
-                                                source.hasPermissionLevel(2)
-                                        )
                                         .then(literal("debug")
+                                                .requires(source ->
+                                                        source.hasPermissionLevel(2)
+                                                )
                                                 .executes(context ->
                                                         debug(
                                                                 context.getSource(),

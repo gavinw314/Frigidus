@@ -1,4 +1,3 @@
-
 package dev.frigidus.config;
 
 import java.util.HashSet;
@@ -33,10 +32,17 @@ public final class ConfigValidator {
         range("general.coolingRatePerSecond",
                 config.coolingRatePerSecond, 0, 100);
 
-        validateStrings(
+        requireObject(
                 "general.disabledDimensions",
                 config.disabledDimensions
         );
+
+        for (int i = 0; i < config.disabledDimensions.size(); i++) {
+            ConfigSyntaxValidator.identifier(
+                    "general.disabledDimensions[" + i + "]",
+                    config.disabledDimensions.get(i)
+            );
+        }
     }
 
     public static void validate(EnvironmentConfig config) {
@@ -58,9 +64,12 @@ public final class ConfigValidator {
                 config.biome.overrides);
 
         config.biome.overrides.forEach((key, value) -> {
-            requireString("environment.biome.overrides key", key);
-            requireObject("environment.biome.overrides." + key, value);
-            finite("environment.biome.overrides." + key, value);
+            String path = "environment.biome.overrides." + key;
+
+            ConfigSyntaxValidator.identifier(path + ".key", key);
+
+            requireObject(path, value);
+            finite(path, value);
         });
 
         nonNegative("environment.weather.rainCooling",
@@ -110,14 +119,14 @@ public final class ConfigValidator {
         nonNegative("blocks.heating.maximumCombinedHeat",
                 config.heating.maximumCombinedHeat);
 
-
         requireObject("blocks.heating.overrides",
                 config.heating.overrides);
 
         config.heating.overrides.forEach((key, rule) -> {
             String path = "blocks.heating.overrides." + key;
 
-            requireString(path + ".key", key);
+            ConfigSyntaxValidator.blockSelector(path + ".key", key);
+
             requireObject(path, rule);
 
             nonNegative(path + ".multiplier", rule.multiplier);
@@ -130,14 +139,14 @@ public final class ConfigValidator {
         nonNegative("blocks.cooling.maximumContactCooling",
                 config.cooling.maximumContactCooling);
 
-
         requireObject("blocks.cooling.overrides",
                 config.cooling.overrides);
 
         config.cooling.overrides.forEach((key, rule) -> {
             String path = "blocks.cooling.overrides." + key;
 
-            requireString(path + ".key", key);
+            ConfigSyntaxValidator.blockSelector(path + ".key", key);
+
             requireObject(path, rule);
 
             nonNegative(path + ".contact", rule.contact);
@@ -149,12 +158,8 @@ public final class ConfigValidator {
         requireObject("insulation", config);
         validateVersion("insulation", config.configVersion);
 
-        range(
-                "insulation.insulationMultiplier",
-                config.insulationMultiplier,
-                0.0,
-                10.0
-        );
+        range("insulation.insulationMultiplier",
+                config.insulationMultiplier, 0, 10);
 
         range("insulation.defaultArmorInsulation",
                 config.defaultArmorInsulation, 0, 100);
@@ -167,7 +172,11 @@ public final class ConfigValidator {
         for (Map.Entry<String, Double> entry : config.items.entrySet()) {
             String path = "insulation.items." + entry.getKey();
 
-            requireString(path + ".key", entry.getKey());
+            ConfigSyntaxValidator.identifier(
+                    path + ".key",
+                    entry.getKey()
+            );
+
             requireObject(path, entry.getValue());
             range(path, entry.getValue(), 0, 100);
         }
@@ -180,12 +189,30 @@ public final class ConfigValidator {
 
             requireObject(path, rule);
 
-            requireString(path + ".item", rule.item);
-            requireString(path + ".equipmentSlot", rule.equipmentSlot);
-            requireString(path + ".nbtPath", rule.nbtPath);
+            ConfigSyntaxValidator.itemSelector(
+                    path + ".item",
+                    rule.item
+            );
 
-            validateStrings(path + ".allowedValues", rule.allowedValues);
-            validateStrings(path + ".excludedValues", rule.excludedValues);
+            ConfigSyntaxValidator.equipmentSlot(
+                    path + ".equipmentSlot",
+                    rule.equipmentSlot
+            );
+
+            ConfigSyntaxValidator.nbtPath(
+                    path + ".nbtPath",
+                    rule.nbtPath
+            );
+
+            validateStrings(
+                    path + ".allowedValues",
+                    rule.allowedValues
+            );
+
+            validateStrings(
+                    path + ".excludedValues",
+                    rule.excludedValues
+            );
 
             range(path + ".additionalInsulation",
                     rule.additionalInsulation, 0, 100);
@@ -224,6 +251,12 @@ public final class ConfigValidator {
             requireString(path + ".id", stage.id);
 
             require(
+                    stage.id.length() <= 256,
+                    path + ".id",
+                    "must not exceed 256 characters"
+            );
+
+            require(
                     stageIds.add(stage.id),
                     path + ".id",
                     "duplicate stage ID"
@@ -232,7 +265,11 @@ public final class ConfigValidator {
             range(path + ".threshold", stage.threshold, 0, 100);
 
             require(
-                    thresholds.add(stage.threshold == 0.0 ? 0.0 : stage.threshold),
+                    thresholds.add(
+                            stage.threshold == 0.0
+                                    ? 0.0
+                                    : stage.threshold
+                    ),
                     path + ".threshold",
                     "duplicate stage threshold"
             );
@@ -251,7 +288,12 @@ public final class ConfigValidator {
 
                 requireObject(rulePath, rule);
                 requireString(rulePath + ".id", rule.id);
-                requireString(rulePath + ".attribute", rule.attribute);
+
+                ConfigSyntaxValidator.identifier(
+                        rulePath + ".attribute",
+                        rule.attribute
+                );
+
                 requireObject(rulePath + ".operation", rule.operation);
 
                 finite(rulePath + ".amount", rule.amount);
@@ -272,9 +314,14 @@ public final class ConfigValidator {
                 String rulePath = path + ".effects[" + j + "]";
 
                 requireObject(rulePath, rule);
-                requireString(rulePath + ".effect", rule.effect);
 
-                range(rulePath + ".amplifier", rule.amplifier, 0, 255);
+                ConfigSyntaxValidator.identifier(
+                        rulePath + ".effect",
+                        rule.effect
+                );
+
+                range(rulePath + ".amplifier",
+                        rule.amplifier, 0, 255);
 
                 require(
                         effectIds.add(rule.effect),
@@ -293,7 +340,11 @@ public final class ConfigValidator {
 
                 requireObject(rulePath, rule);
                 requireString(rulePath + ".id", rule.id);
-                requireString(rulePath + ".damageType", rule.damageType);
+
+                ConfigSyntaxValidator.identifier(
+                        rulePath + ".damageType",
+                        rule.damageType
+                );
 
                 range(rulePath + ".amount",
                         rule.amount, 0, Float.MAX_VALUE);

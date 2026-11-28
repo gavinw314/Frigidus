@@ -1,8 +1,8 @@
-
 package dev.frigidus.client.config;
 
 import dev.frigidus.Frigidus;
 import dev.frigidus.config.ConfigManager;
+import dev.frigidus.config.ConfigSyntaxValidator;
 import dev.frigidus.config.ConfigValidator;
 
 import java.io.IOException;
@@ -63,7 +63,7 @@ public final class ClientConfigManager {
         );
     }
 
-    private static void validate(ClientConfig config) {
+    public static void validate(ClientConfig config) {
         ConfigValidator.requireObject("client", config);
 
         ConfigValidator.validateVersion(
@@ -79,6 +79,11 @@ public final class ClientConfigManager {
         ConfigValidator.requireObject(
                 "client.screenEffects",
                 config.screenEffects
+        );
+
+        ConfigSyntaxValidator.hudStyle(
+                "client.hud.style",
+                config.hud.style
         );
 
         ConfigValidator.range(
