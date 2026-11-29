@@ -3,6 +3,11 @@
 
 A highly configurable cold survival system for Minecraft (Fabric).
 
+![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green)
+![Fabric](https://img.shields.io/badge/Mod_Loader-Fabric-blue)
+![Java](https://img.shields.io/badge/Java-17%2B-orange)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
 Frigidus is a HIGHLY configurable temperature system designed to make cold environments more challenging without being annoying.
 
 ### Temperature
@@ -44,7 +49,7 @@ Cold temperatures gradually reduce movement and mining speed through attribute m
 
 Punishment stages are fully configurable, including their activation thresholds, attribute modifiers, status effects, and direct damage.
 
-Potion effects and hypothermia damage are disabled by default but can be enabled through config
+Potion effects and hypothermia damage are disabled by default but can be enabled through config.
 
 ### Requirements
 
@@ -55,9 +60,7 @@ Potion effects and hypothermia damage are disabled by default but can be enabled
 | Fabric API | Compatible with Minecraft 1.20.1 |
 | Java | 17 or newer |
 
-Frigidus must be installed on both the client and server when playing multiplayer.
-
-Trinkets is optional and is not required for Frigidus to function.
+Frigidus must be installed on both the client and server when playing multiplayer. Trinkets is optional.
 
 ## Configuration
 
@@ -75,8 +78,6 @@ Configuration files are automatically generated in:
 | `client.json` | HUD and screen effect settings |
 
 Server configuration controls gameplay behavior, while client configuration controls local visual preferences.
-
-Configuration files use JSON and can be edited without additional configuration libraries.
 
 Most configuration changes can be applied without restarting Minecraft using:
 
@@ -125,11 +126,9 @@ Client configuration can be reloaded independently using:
 
 ## Mod Compatibility
 
-Frigidus is designed to support modded content through configurable registry identifiers, block tags, wildcard selectors, equipment providers, and NBT-based insulation rules.
+Frigidus is designed to support modded content through configurable registry identifiers, block tags, wildcard selectors, equipment providers, and NBT based insulation rules.
 
-Optional Trinkets integration allows compatible accessory equipment to contribute insulation.
-
-Default configuration includes rules for selected content from:
+Default configuration includes rules for armor from:
 
 - Epic Knights
 - Thirty Years War
