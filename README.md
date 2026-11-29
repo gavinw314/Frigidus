@@ -1,3 +1,4 @@
+![Frigidus](src/main/resources/assets/frigidus/icon.png)
 
 # Frigidus
 
