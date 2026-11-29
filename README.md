@@ -1,6 +1,8 @@
-![Frigidus](src/main/resources/assets/frigidus/icon.png)
+<p align="center">
+  <img src="src/main/resources/assets/frigidus/icon.png" alt="Frigidus Logo" width="128">
+</p>
 
-# Frigidus
+<h1 align="center">Frigidus</h1>
 
 A highly configurable cold survival system for Minecraft (Fabric).
 
