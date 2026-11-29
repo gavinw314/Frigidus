@@ -77,13 +77,9 @@ Configuration files are automatically generated in:
 | `punishments.json` | Cold punishment stages and modifiers |
 | `client.json` | HUD and screen effect settings |
 
-Server configuration controls gameplay behavior, while client configuration controls local visual preferences.
-
-Most configuration changes can be applied without restarting Minecraft using:
+Reload config changes using:
 
     /frigidus reload
-
-Client configuration can be reloaded independently using:
 
     /frigidus client reload
 
