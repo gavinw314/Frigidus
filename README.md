@@ -45,3 +45,112 @@ Cold temperatures gradually reduce movement and mining speed through attribute m
 Punishment stages are fully configurable, including their activation thresholds, attribute modifiers, status effects, and direct damage.
 
 Potion effects and hypothermia damage are disabled by default but can be enabled through config
+
+### Requirements
+
+| Dependency | Requirement |
+| --- | --- |
+| Minecraft | 1.20.1 |
+| Fabric Loader | 0.19.5 or newer |
+| Fabric API | Compatible with Minecraft 1.20.1 |
+| Java | 17 or newer |
+
+Frigidus must be installed on both the client and server when playing multiplayer.
+
+Trinkets is optional and is not required for Frigidus to function.
+
+## Configuration
+
+Configuration files are automatically generated in:
+
+`config/frigidus/`
+
+| File | Purpose |
+| --- | --- |
+| `general.json` | Core temperature system settings |
+| `environment.json` | Biome, weather, time, and water temperature |
+| `blocks.json` | Block heating, held-item heating, and cooling |
+| `insulation.json` | Equipment, ground, and NBT based insulation |
+| `punishments.json` | Cold punishment stages and modifiers |
+| `client.json` | HUD and screen effect settings |
+
+Server configuration controls gameplay behavior, while client configuration controls local visual preferences.
+
+Configuration files use JSON and can be edited without additional configuration libraries.
+
+Most configuration changes can be applied without restarting Minecraft using:
+
+    /frigidus reload
+
+Client configuration can be reloaded independently using:
+
+    /frigidus client reload
+
+
+## Commands
+
+### Player Commands
+
+| Command | Description |
+| --- | --- |
+| `/frigidus help` | Display available server commands |
+| `/frigidus temperature get` | Display your current warmth |
+
+### Administrative Commands
+
+| Command | Description |
+| --- | --- |
+| `/frigidus status` | Display server system status |
+| `/frigidus debug` | Display detailed temperature diagnostics |
+| `/frigidus temperature get <players>` | Display selected players' warmth |
+| `/frigidus temperature set <value> [players]` | Set player warmth |
+| `/frigidus temperature add <value> [players]` | Adjust player warmth |
+| `/frigidus temperature reset [players]` | Reset player warmth |
+| `/frigidus reload` | Reload server configuration |
+| `/frigidus config validate` | Validate server configuration files |
+| `/frigidus config path` | Display the configuration directory |
+| `/frigidus config reset <file> confirm` | Reset an individual configuration file |
+
+### Client Commands
+
+| Command | Description |
+| --- | --- |
+| `/frigidus client help` | Display available client commands |
+| `/frigidus client status` | Display client system status |
+| `/frigidus client debug` | Display synchronization and HUD diagnostics |
+| `/frigidus client reload` | Reload client configuration |
+| `/frigidus client config validate` | Validate client configuration |
+| `/frigidus client config path` | Display the client configuration path |
+| `/frigidus client config reset confirm` | Reset client configuration |
+
+## Mod Compatibility
+
+Frigidus is designed to support modded content through configurable registry identifiers, block tags, wildcard selectors, equipment providers, and NBT-based insulation rules.
+
+Optional Trinkets integration allows compatible accessory equipment to contribute insulation.
+
+Default configuration includes rules for selected content from:
+
+- Epic Knights
+- Thirty Years War
+- Bewitchment
+- Winter Overhaul
+- Create
+- Friends & Foes
+- Supplementaries
+
+(These mods are not required dependencies)
+
+## Credits
+
+Developed by **Gavinw314 (BedrockBreaker7)**.
+
+Frigidus includes code and textures derived from Thermite by sparkierkan7, distributed under the MIT License.
+
+## License
+
+Frigidus is licensed under the [MIT License](LICENSE).
+
+You are free to use, modify, and redistribute Frigidus in accordance with the license terms.
+
+Frigidus may be included in modpacks.
