@@ -6,6 +6,7 @@ import dev.frigidus.client.command.ClientDebugCommand;
 import dev.frigidus.client.command.ClientUtilityCommands;
 import dev.frigidus.client.config.ClientConfigManager;
 import dev.frigidus.client.hud.HudAnimation;
+import dev.frigidus.client.hud.HudVisibility;
 import dev.frigidus.client.hud.TemperatureHud;
 import dev.frigidus.client.network.ClientTemperatureSync;
 import dev.frigidus.client.temperature.ClientTemperatureData;
@@ -33,22 +34,30 @@ public class FrigidusClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.player == null || client.world == null) {
 				ClientTemperatureData.reset();
+				HudVisibility.reset();
 				HudAnimation.reset();
 				return;
 			}
 
 			if (!client.isPaused()) {
 				ClientTemperatureData.tick();
+				HudVisibility.tick(client);
 				HudAnimation.tick(client);
 			}
 		});
 
 		ClientPlayConnectionEvents.INIT.register(
-				(handler, client) -> HudAnimation.reset()
+				(handler, client) -> {
+					HudVisibility.reset();
+					HudAnimation.reset();
+				}
 		);
 
 		ClientPlayConnectionEvents.DISCONNECT.register(
-				(handler, client) -> HudAnimation.reset()
+				(handler, client) -> {
+					HudVisibility.reset();
+					HudAnimation.reset();
+				}
 		);
 
 		Frigidus.LOGGER.info("Frigidus client initialized successfully");

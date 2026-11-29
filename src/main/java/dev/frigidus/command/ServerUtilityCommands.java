@@ -243,6 +243,26 @@ public final class ServerUtilityCommands {
 
         state(
                 source,
+                "Held-item heating",
+                config.blocks().heating.enabled
+                        && config.blocks().heating.heldItemHeating.enabled
+        );
+
+        field(
+                source,
+                "Held block heating multiplier",
+                config.blocks().heating.heldItemHeating.placedBlockMultiplier
+                        + "x"
+        );
+
+        field(
+                source,
+                "Configured warm items",
+                config.blocks().heating.heldItemHeating.items.size()
+        );
+
+        state(
+                source,
                 "Block cooling",
                 config.blocks().cooling.enabled
         );
@@ -253,6 +273,19 @@ public final class ServerUtilityCommands {
                 source,
                 "Equipment insulation",
                 config.insulation().enabled
+        );
+
+        state(
+                source,
+                "Ground insulation",
+                config.insulation().enabled
+                        && config.insulation().groundInsulation.enabled
+        );
+
+        field(
+                source,
+                "Configured ground selectors",
+                config.insulation().groundInsulation.blocks.size()
         );
 
         field(

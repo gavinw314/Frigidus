@@ -1,11 +1,15 @@
 package dev.frigidus.client.command;
 
+import dev.frigidus.client.config.ClientConfigManager;
+import dev.frigidus.client.hud.HudAnimation;
+import dev.frigidus.client.hud.HudVisibility;
 import dev.frigidus.client.temperature.ClientTemperatureData;
 import dev.frigidus.network.FrigidusNetworking;
 import dev.frigidus.network.TemperatureSyncPacket;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
@@ -129,6 +133,58 @@ public final class ClientDebugCommand {
                 getTrendName()
         );
 
+        header(source, "=== HUD Visibility ===");
+
+        field(
+                source,
+                "Cooling display delay",
+                seconds(ClientConfigManager.hud().coolingDisplayDelaySeconds)
+        );
+
+        field(
+                source,
+                "Continuous cooling",
+                seconds(HudVisibility.getCoolingSeconds())
+        );
+
+        field(
+                source,
+                "Cooling ticks",
+                HudVisibility.getCoolingTicks()
+                        + " / "
+                        + HudVisibility.getRequiredCoolingTicks()
+        );
+
+        field(
+                source,
+                "Cooling delay satisfied",
+                HudVisibility.isCoolingDelaySatisfied()
+        );
+
+        field(
+                source,
+                "HUD can render",
+                HudVisibility.canRender(MinecraftClient.getInstance())
+        );
+
+        field(
+                source,
+                "HUD should show",
+                HudVisibility.shouldShow(MinecraftClient.getInstance())
+        );
+
+        field(
+                source,
+                "HUD opacity",
+                percentage(HudAnimation.getOpacity() * 100.0)
+        );
+
+        field(
+                source,
+                "HUD animating",
+                HudAnimation.isAnimating()
+        );
+
         header(source, "=== Interpolation ===");
 
         field(
@@ -183,6 +239,10 @@ public final class ClientDebugCommand {
 
     private static String percentage(double value) {
         return String.format(Locale.ROOT, "%.2f%%", value);
+    }
+
+    private static String seconds(double value) {
+        return String.format(Locale.ROOT, "%.2fs", value);
     }
 
     private static void header(

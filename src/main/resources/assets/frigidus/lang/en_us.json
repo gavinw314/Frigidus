@@ -1,4 +1,5 @@
 {
+  "attribute.name.frigidus.block_break_speed": "Block Breaking Speed",
   "death.attack.frigidus.hypothermia": "%1$s succumbed to hypothermia",
   "death.attack.frigidus.hypothermia.player": "%1$s succumbed to hypothermia whilst fighting %2$s"
 }

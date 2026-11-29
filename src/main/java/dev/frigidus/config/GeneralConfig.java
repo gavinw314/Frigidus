@@ -17,7 +17,7 @@ public final class GeneralConfig {
     public double deathWarmth = 100.0;
 
     public double warmingRatePerSecond = 1.0;
-    public double coolingRatePerSecond = 0.5;
+    public double coolingRatePerSecond = 0.25;
 
     public boolean ignoreCreativePlayers = true;
     public boolean ignoreSpectators = true;

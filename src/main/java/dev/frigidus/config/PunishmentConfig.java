@@ -1,4 +1,3 @@
-
 package dev.frigidus.config;
 
 import java.util.ArrayList;
@@ -33,6 +32,13 @@ public final class PunishmentConfig {
                 AttributeOperation.MULTIPLY_TOTAL
         ));
 
+        chilly.attributes.add(new AttributeRule(
+                "block_break_speed",
+                "frigidus:block_break_speed",
+                -0.05,
+                AttributeOperation.MULTIPLY_TOTAL
+        ));
+
         Stage cold = new Stage("cold", 60.0);
 
         cold.attributes.add(new AttributeRule(
@@ -42,8 +48,16 @@ public final class PunishmentConfig {
                 AttributeOperation.MULTIPLY_TOTAL
         ));
 
+        cold.attributes.add(new AttributeRule(
+                "block_break_speed",
+                "frigidus:block_break_speed",
+                -0.15,
+                AttributeOperation.MULTIPLY_TOTAL
+        ));
+
         cold.effects.add(new EffectRule(
                 "minecraft:weakness",
+                false,
                 0
         ));
 
@@ -56,13 +70,22 @@ public final class PunishmentConfig {
                 AttributeOperation.MULTIPLY_TOTAL
         ));
 
+        freezing.attributes.add(new AttributeRule(
+                "block_break_speed",
+                "frigidus:block_break_speed",
+                -0.25,
+                AttributeOperation.MULTIPLY_TOTAL
+        ));
+
         freezing.effects.add(new EffectRule(
                 "minecraft:weakness",
+                false,
                 0
         ));
 
         freezing.effects.add(new EffectRule(
                 "minecraft:mining_fatigue",
+                false,
                 0
         ));
 
@@ -75,18 +98,28 @@ public final class PunishmentConfig {
                 AttributeOperation.MULTIPLY_TOTAL
         ));
 
+        hypothermia.attributes.add(new AttributeRule(
+                "block_break_speed",
+                "frigidus:block_break_speed",
+                -0.40,
+                AttributeOperation.MULTIPLY_TOTAL
+        ));
+
         hypothermia.effects.add(new EffectRule(
                 "minecraft:weakness",
+                false,
                 1
         ));
 
         hypothermia.effects.add(new EffectRule(
                 "minecraft:mining_fatigue",
+                false,
                 1
         ));
 
         hypothermia.effects.add(new EffectRule(
                 "minecraft:hunger",
+                false,
                 0
         ));
 
@@ -169,7 +202,16 @@ public final class PunishmentConfig {
         }
 
         public EffectRule(String effect, int amplifier) {
+            this(effect, true, amplifier);
+        }
+
+        public EffectRule(
+                String effect,
+                boolean enabled,
+                int amplifier
+        ) {
             this.effect = effect;
+            this.enabled = enabled;
             this.amplifier = amplifier;
         }
     }

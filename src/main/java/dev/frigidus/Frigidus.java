@@ -1,5 +1,6 @@
 package dev.frigidus;
 
+import dev.frigidus.attribute.FrigidusAttributes;
 import dev.frigidus.command.FrigidusCommands;
 import dev.frigidus.command.ServerConfigCommands;
 import dev.frigidus.command.ServerUtilityCommands;
@@ -22,6 +23,8 @@ public class Frigidus implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Initializing Frigidus");
+
+		FrigidusAttributes.initialize();
 
 		ConfigManager.initialize();
 		CompatibilityManager.initialize();

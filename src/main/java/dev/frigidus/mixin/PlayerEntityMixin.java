@@ -1,9 +1,11 @@
-
 package dev.frigidus.mixin;
 
+import dev.frigidus.attribute.FrigidusAttributes;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.temperature.TemperatureData;
 import dev.frigidus.temperature.TemperatureHolder;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
@@ -13,6 +15,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin implements TemperatureHolder {
@@ -22,6 +25,38 @@ public abstract class PlayerEntityMixin implements TemperatureHolder {
 
     @Unique
     private TemperatureData frigidus$temperatureData;
+
+    @Inject(
+            method = "createPlayerAttributes",
+            at = @At("RETURN")
+    )
+    private static void frigidus$addPlayerAttributes(
+            CallbackInfoReturnable<DefaultAttributeContainer.Builder> cir
+    ) {
+        cir.getReturnValue().add(
+                FrigidusAttributes.BLOCK_BREAK_SPEED
+        );
+    }
+
+    @Inject(
+            method = "getBlockBreakingSpeed",
+            at = @At("RETURN"),
+            cancellable = true
+    )
+    private void frigidus$modifyBlockBreakingSpeed(
+            BlockState state,
+            CallbackInfoReturnable<Float> cir
+    ) {
+        PlayerEntity player = (PlayerEntity) (Object) this;
+
+        double multiplier = player.getAttributeValue(
+                FrigidusAttributes.BLOCK_BREAK_SPEED
+        );
+
+        cir.setReturnValue(
+                (float) (cir.getReturnValue() * multiplier)
+        );
+    }
 
     @Override
     public TemperatureData frigidus$getTemperatureData() {

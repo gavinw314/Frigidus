@@ -94,6 +94,13 @@ public final class ClientConfigManager {
         );
 
         ConfigValidator.range(
+                "client.hud.coolingDisplayDelaySeconds",
+                config.hud.coolingDisplayDelaySeconds,
+                0,
+                300
+        );
+
+        ConfigValidator.range(
                 "client.hud.scale",
                 config.hud.scale,
                 0.25,

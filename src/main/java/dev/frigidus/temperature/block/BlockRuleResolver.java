@@ -1,4 +1,3 @@
-
 package dev.frigidus.temperature.block;
 
 import dev.frigidus.config.BlockConfig;
@@ -68,7 +67,7 @@ public final class BlockRuleResolver {
         return config;
     }
 
-    private static <T> T resolve(
+    public static <T> T resolve(
             BlockState state,
             Map<String, T> rules
     ) {

@@ -49,7 +49,11 @@ public final class BlockTemperatureScanner {
 
         Map<Long, WorldChunk> chunks = new HashMap<>();
 
-        double heating = 0.0;
+        double heating = Math.min(
+                config.heating.maximumCombinedHeat,
+                HeldItemHeatCalculator.calculate(player)
+        );
+
         double nearbyCooling = 0.0;
 
         for (BlockSearchOffsets.Offset offset :

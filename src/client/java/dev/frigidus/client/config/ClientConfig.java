@@ -15,6 +15,7 @@ public final class ClientConfig {
         public boolean autoHide = true;
         public boolean showWhenCooling = true;
 
+        public double coolingDisplayDelaySeconds = 8.0;
         public double hideAboveWarmth = 80.0;
         public double scale = 1.0;
 

@@ -119,6 +119,30 @@ public final class ConfigValidator {
         nonNegative("blocks.heating.maximumCombinedHeat",
                 config.heating.maximumCombinedHeat);
 
+        requireObject(
+                "blocks.heating.heldItemHeating",
+                config.heating.heldItemHeating
+        );
+
+        nonNegative(
+                "blocks.heating.heldItemHeating.placedBlockMultiplier",
+                config.heating.heldItemHeating.placedBlockMultiplier
+        );
+
+        requireObject(
+                "blocks.heating.heldItemHeating.items",
+                config.heating.heldItemHeating.items
+        );
+
+        config.heating.heldItemHeating.items.forEach((key, value) -> {
+            String path = "blocks.heating.heldItemHeating.items." + key;
+
+            ConfigSyntaxValidator.identifier(path + ".key", key);
+
+            requireObject(path, value);
+            nonNegative(path, value);
+        });
+
         requireObject("blocks.heating.overrides",
                 config.heating.overrides);
 
@@ -166,6 +190,25 @@ public final class ConfigValidator {
 
         range("insulation.maximumInsulation",
                 config.maximumInsulation, 0, 100);
+
+        requireObject(
+                "insulation.groundInsulation",
+                config.groundInsulation
+        );
+
+        requireObject(
+                "insulation.groundInsulation.blocks",
+                config.groundInsulation.blocks
+        );
+
+        config.groundInsulation.blocks.forEach((key, value) -> {
+            String path = "insulation.groundInsulation.blocks." + key;
+
+            ConfigSyntaxValidator.blockSelector(path + ".key", key);
+
+            requireObject(path, value);
+            range(path, value, 0, 100);
+        });
 
         requireObject("insulation.items", config.items);
 

@@ -1,4 +1,3 @@
-
 package dev.frigidus.config;
 
 import java.util.LinkedHashMap;
@@ -14,23 +13,40 @@ public final class BlockConfig {
     public static final class HeatingConfig {
 
         public boolean enabled = true;
-        public boolean requireLineOfSight = false;
+        public boolean requireLineOfSight = true;
 
-        public int minimumLightLevel = 1;
+        public int minimumLightLevel = 4;
 
-        public double heatPerLightLevel = 0.5;
+        public double heatPerLightLevel = 0.75;
         public double defaultMultiplier = 1.0;
         public double maximumCombinedHeat = 60.0;
+
+        public HeldItemHeatingConfig heldItemHeating =
+                new HeldItemHeatingConfig();
 
         public Map<String, HeatRule> overrides = new LinkedHashMap<>();
 
         public HeatingConfig() {
-            overrides.put("minecraft:magma_block", new HeatRule(8.0, 0.0));
-            overrides.put("minecraft:campfire", new HeatRule(3.0, 0.0));
-            overrides.put("minecraft:soul_campfire", new HeatRule(3.0, 0.0));
-            overrides.put("supplementaries:fire_pit", new HeatRule(3.0, 0.0));
+            overrides.put("minecraft:magma_block", new HeatRule(5.0, 0.0));
+            overrides.put("minecraft:lava", new HeatRule(5.0, 5.0));
+            overrides.put("minecraft:campfire", new HeatRule(3.0, 5.0));
+            overrides.put("minecraft:soul_campfire", new HeatRule(3.0, 5.0));
+            overrides.put("supplementaries:fire_pit", new HeatRule(3.0, 10.0));
             overrides.put("#minecraft:candles", new HeatRule(0.15, 0.0));
             overrides.put("#minecraft:candle_cakes", new HeatRule(0.15, 0.0));
+        }
+    }
+
+    public static final class HeldItemHeatingConfig {
+
+        public boolean enabled = true;
+
+        public double placedBlockMultiplier = 0.5;
+
+        public Map<String, Double> items = new LinkedHashMap<>();
+
+        public HeldItemHeatingConfig() {
+            items.put("minecraft:lava_bucket", 10.0);
         }
     }
 

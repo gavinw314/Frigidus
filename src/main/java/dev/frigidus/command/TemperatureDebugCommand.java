@@ -3,9 +3,12 @@ package dev.frigidus.command;
 import dev.frigidus.config.ConfigManager;
 import dev.frigidus.temperature.TemperatureData;
 import dev.frigidus.temperature.TemperatureManager;
+import dev.frigidus.temperature.block.HeldItemHeatCalculator;
 import dev.frigidus.temperature.engine.TemperatureCalculation;
 import dev.frigidus.temperature.engine.TemperatureTicker;
 import dev.frigidus.temperature.environment.WeatherTemperature;
+import dev.frigidus.temperature.insulation.GroundInsulationCalculator;
+import dev.frigidus.temperature.insulation.InsulationCalculator;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -68,6 +71,25 @@ public final class TemperatureDebugCommand {
 
         TemperatureCalculation calculation =
                 TemperatureTicker.calculateTemperature(player);
+
+        double heldHeating = Math.min(
+                calculation.blockHeating(),
+                HeldItemHeatCalculator.calculate(player)
+        );
+
+        double placedHeating = Math.max(
+                0.0,
+                calculation.blockHeating() - heldHeating
+        );
+
+        double equipmentInsulation =
+                InsulationCalculator.calculateEquipment(player);
+
+        double groundInsulation =
+                GroundInsulationCalculator.calculate(player);
+
+        double rawInsulation =
+                equipmentInsulation + groundInsulation;
 
         World world = player.getWorld();
         BlockPos pos = player.getBlockPos();
@@ -224,9 +246,23 @@ public final class TemperatureDebugCommand {
                 calculation.wetnessModifier()
         );
 
+        sendHeader(source, "Block Temperature");
+
         sendModifier(
                 source,
-                "Block heating",
+                "Placed block heating",
+                placedHeating
+        );
+
+        sendModifier(
+                source,
+                "Held-item heating",
+                heldHeating
+        );
+
+        sendModifier(
+                source,
+                "Combined heating",
                 calculation.blockHeating()
         );
 
@@ -252,6 +288,33 @@ public final class TemperatureDebugCommand {
                 source,
                 "Uninsulated warmth",
                 format(calculation.getUninsulatedWarmth()) + "%"
+        );
+
+        sendHeader(source, "Insulation");
+
+        sendValue(
+                source,
+                "Equipment insulation",
+                format(equipmentInsulation)
+        );
+
+        sendValue(
+                source,
+                "Ground insulation",
+                format(groundInsulation)
+        );
+
+        sendValue(
+                source,
+                "Combined raw insulation",
+                format(rawInsulation)
+        );
+
+        sendValue(
+                source,
+                "Insulation multiplier",
+                format(ConfigManager.insulation().insulationMultiplier)
+                        + "x"
         );
 
         sendValue(

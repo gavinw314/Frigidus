@@ -36,7 +36,7 @@ public final class EnvironmentConfig {
     public static final class TimeConfig {
 
         public boolean enabled = true;
-        public boolean requiresSkyExposure = false;
+        public boolean requiresSkyExposure = true;
 
         public double nightCooling = 10.0;
         public double dayWarming = 0.0;

@@ -1,4 +1,3 @@
-
 package dev.frigidus.temperature.insulation;
 
 import dev.frigidus.config.ConfigManager;
@@ -35,6 +34,17 @@ public final class InsulationCalculator {
     }
 
     public static double calculateRaw(
+            ServerPlayerEntity player
+    ) {
+        if (!ConfigManager.insulation().enabled) {
+            return 0.0;
+        }
+
+        return calculateEquipment(player)
+                + GroundInsulationCalculator.calculate(player);
+    }
+
+    public static double calculateEquipment(
             ServerPlayerEntity player
     ) {
         if (!ConfigManager.insulation().enabled) {

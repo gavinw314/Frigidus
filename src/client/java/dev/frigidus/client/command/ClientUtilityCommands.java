@@ -140,6 +140,16 @@ public final class ClientUtilityCommands {
 
         field(
                 source,
+                "Cooling display delay",
+                String.format(
+                        Locale.ROOT,
+                        "%.2fs",
+                        config.hud.coolingDisplayDelaySeconds
+                )
+        );
+
+        field(
+                source,
                 "Auto-hide threshold",
                 percentage(config.hud.hideAboveWarmth)
         );

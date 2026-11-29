@@ -1,4 +1,3 @@
-
 package dev.frigidus.config;
 
 import java.util.ArrayList;
@@ -16,6 +15,9 @@ public final class InsulationConfig {
     public double defaultArmorInsulation = 1.0;
     public double insulationMultiplier = 1.5;
     public double maximumInsulation = 80.0;
+
+    public GroundInsulationConfig groundInsulation =
+            new GroundInsulationConfig();
 
     public Map<String, Double> items = new LinkedHashMap<>();
     public List<NbtRule> nbtRules = new ArrayList<>();
@@ -78,7 +80,6 @@ public final class InsulationConfig {
 
         items.put("friendsandfoes:wildfire_crown", 6.0);
 
-
         NbtRule decorationRule = new NbtRule();
 
         decorationRule.item = "*";
@@ -97,7 +98,18 @@ public final class InsulationConfig {
         ));
 
         nbtRules.add(decorationRule);
+    }
 
+    public static final class GroundInsulationConfig {
+
+        public boolean enabled = true;
+
+        public Map<String, Double> blocks = new LinkedHashMap<>();
+
+        public GroundInsulationConfig() {
+            blocks.put("#minecraft:wool", 4.0);
+            blocks.put("#minecraft:wool_carpets", 4.0);
+        }
     }
 
     public static final class NbtRule {
