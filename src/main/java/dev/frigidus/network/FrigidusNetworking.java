@@ -10,6 +10,9 @@ public final class FrigidusNetworking {
     public static final Identifier TEMPERATURE_SYNC =
             new Identifier(Frigidus.MOD_ID, "temperature_sync");
 
+    public static final Identifier INSULATION_SYNC =
+            new Identifier(Frigidus.MOD_ID, "insulation_sync");
+
     private FrigidusNetworking() {
     }
 }

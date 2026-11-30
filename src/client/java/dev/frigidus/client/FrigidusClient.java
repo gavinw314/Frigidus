@@ -8,12 +8,13 @@ import dev.frigidus.client.config.ClientConfigManager;
 import dev.frigidus.client.hud.HudAnimation;
 import dev.frigidus.client.hud.HudVisibility;
 import dev.frigidus.client.hud.TemperatureHud;
+import dev.frigidus.client.network.ClientInsulationSync;
 import dev.frigidus.client.network.ClientTemperatureSync;
 import dev.frigidus.client.temperature.ClientTemperatureData;
+import dev.frigidus.client.tooltip.InsulationTooltip;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 
 public class FrigidusClient implements ClientModInitializer {
 
@@ -24,10 +25,11 @@ public class FrigidusClient implements ClientModInitializer {
 		ClientConfigManager.initialize();
 
 		ClientTemperatureSync.register();
+		ClientInsulationSync.register();
+		InsulationTooltip.register();
 
 		ClientDebugCommand.register();
-		ClientConfigCommands.register();
-		ClientUtilityCommands.register();
+		ClientConfigCommands.register();		ClientUtilityCommands.register();
 
 		HudRenderCallback.EVENT.register(new TemperatureHud());
 

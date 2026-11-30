@@ -1,5 +1,8 @@
 {
   "attribute.name.frigidus.block_break_speed": "Block Breaking Speed",
+  "tooltip.frigidus.equipment_insulation": "+%s Insulation",
+  "tooltip.frigidus.ground_insulation": "+%s Insulation",
   "death.attack.frigidus.hypothermia": "%1$s succumbed to hypothermia",
-  "death.attack.frigidus.hypothermia.player": "%1$s succumbed to hypothermia whilst fighting %2$s"
+  "death.attack.frigidus.hypothermia.player": "%1$s succumbed to hypothermia whilst fighting %2$s",
+  "tooltip.frigidus.ground_header": "While standing on:"
 }
