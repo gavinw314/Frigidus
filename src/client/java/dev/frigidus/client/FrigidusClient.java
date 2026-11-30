@@ -24,6 +24,7 @@ public class FrigidusClient implements ClientModInitializer {
 
 		ClientConfigManager.initialize();
 
+		dev.frigidus.client.network.ClientHandshake.register();
 		ClientTemperatureSync.register();
 		ClientInsulationSync.register();
 		InsulationTooltip.register();

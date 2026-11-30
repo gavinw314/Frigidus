@@ -2,7 +2,9 @@ package dev.frigidus.client.config;
 
 public final class ClientConfig {
 
-    public int configVersion = 1;
+    public int configVersion = 2;
+    public boolean insulationTooltips = true;
+    public boolean coldNotifications = true;
 
     public HudConfig hud = new HudConfig();
     public ScreenEffectsConfig screenEffects = new ScreenEffectsConfig();

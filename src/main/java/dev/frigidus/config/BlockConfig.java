@@ -5,7 +5,7 @@ import java.util.Map;
 
 public final class BlockConfig {
 
-    public int configVersion = 1;
+    public int configVersion = 2;
 
     public HeatingConfig heating = new HeatingConfig();
     public CoolingConfig cooling = new CoolingConfig();

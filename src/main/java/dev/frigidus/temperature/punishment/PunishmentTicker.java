@@ -23,8 +23,10 @@ public final class PunishmentTicker {
         );
 
         ServerPlayConnectionEvents.DISCONNECT.register(
-                (handler, server) ->
-                        PunishmentManager.clear(handler.player)
+                (handler, server) -> {
+                    PunishmentManager.clear(handler.player);
+                    ColdNotifications.remove(handler.player);
+                }
         );
 
         ServerPlayerEvents.COPY_FROM.register(
@@ -69,6 +71,7 @@ public final class PunishmentTicker {
                     player,
                     currentTick
             );
+            ColdNotifications.tick(player, currentTick);
         }
     }
 
@@ -85,5 +88,6 @@ public final class PunishmentTicker {
     private static void reset() {
         currentTick = 0L;
         PunishmentManager.resetRuntimeState();
+        ColdNotifications.reset();
     }
 }

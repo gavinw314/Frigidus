@@ -2,6 +2,8 @@
 package dev.frigidus.config;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
 import com.google.gson.GsonBuilder;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
@@ -152,6 +154,7 @@ public final class ConfigManager {
             }
 
             T config;
+            JsonObject original;
 
             try (
                     Reader reader = Files.newBufferedReader(
@@ -163,7 +166,8 @@ public final class ConfigManager {
             ) {
                 jsonReader.setLenient(false);
 
-                config = GSON.getAdapter(type).read(jsonReader);
+                original = GSON.getAdapter(JsonObject.class).read(jsonReader);
+                config = GSON.fromJson(original, type);
 
                 if (jsonReader.peek() != JsonToken.END_DOCUMENT) {
                     throw new IllegalArgumentException(
@@ -178,8 +182,24 @@ public final class ConfigManager {
                 );
             }
 
+            if (original == null) {
+                throw new IllegalArgumentException("Configuration must be an object");
+            }
+            int version = original.has("configVersion") ? original.get("configVersion").getAsInt() : 1;
+            ConfigValidator.validateVersion(filename, version);
             validator.accept(config);
-
+            if (version == 1) {
+                JsonObject migrated = original.deepCopy();
+                fillMissing(migrated, GSON.toJsonTree(config).getAsJsonObject());
+                migrated.addProperty("configVersion", 2);
+                T updated = GSON.fromJson(migrated, type);
+                validator.accept(updated);
+                Path backup = Files.createTempFile(path.getParent(), filename + ".v1-", ".bak");
+                Files.copy(path, backup, StandardCopyOption.REPLACE_EXISTING);
+                writeNewFile(path, migrated);
+                Frigidus.LOGGER.info("Migrated {} to schema 2; backup: {}", filename, backup);
+                return updated;
+            }
             return config;
         } catch (IOException | RuntimeException exception) {
             throw new IOException(
@@ -187,6 +207,17 @@ public final class ConfigManager {
                             + path + " - " + exception.getMessage(),
                     exception
             );
+        }
+    }
+
+    private static void fillMissing(JsonObject target, JsonObject defaults) {
+        for (var entry : defaults.entrySet()) {
+            JsonElement existing = target.get(entry.getKey());
+            if (existing == null) {
+                target.add(entry.getKey(), entry.getValue().deepCopy());
+            } else if (existing.isJsonObject() && entry.getValue().isJsonObject()) {
+                fillMissing(existing.getAsJsonObject(), entry.getValue().getAsJsonObject());
+            }
         }
     }
 
@@ -211,10 +242,10 @@ public final class ConfigManager {
                 Files.move(
                         temporary,
                         path,
-                        StandardCopyOption.ATOMIC_MOVE
+                        StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING
                 );
             } catch (AtomicMoveNotSupportedException exception) {
-                Files.move(temporary, path);
+                Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING);
             }
         } finally {
             Files.deleteIfExists(temporary);

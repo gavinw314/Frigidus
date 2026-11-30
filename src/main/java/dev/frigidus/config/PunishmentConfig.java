@@ -5,9 +5,16 @@ import java.util.List;
 
 public final class PunishmentConfig {
 
-    public int configVersion = 1;
+    public int configVersion = 2;
 
     public boolean enabled = true;
+    public NotificationsConfig notifications = new NotificationsConfig();
+
+    public static final class NotificationsConfig {
+        public boolean enabled = false;
+        public int cooldownTicks = 600;
+        public boolean notifyOnRecovery = false;
+    }
 
     public double recoveryHysteresis = 2.0;
 

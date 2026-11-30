@@ -38,6 +38,7 @@ public final class ServerUtilityCommands {
                                                 .executes(context ->
                                                         status(context.getSource())
                                                 )
+                                                .then(literal("clients").executes(context -> clients(context.getSource())))
                                         )
                         )
         );
@@ -67,6 +68,7 @@ public final class ServerUtilityCommands {
 
         if (source.hasPermissionLevel(2)) {
             header(source, "Administration");
+            command(source, "/frigidus status clients", "View client compatibility");
 
             command(
                     source,
@@ -133,6 +135,15 @@ public final class ServerUtilityCommands {
             );
         }
 
+        return 1;
+    }
+
+    private static int clients(ServerCommandSource source) {
+        header(source, "Frigidus Connected Clients");
+        state(source, "Client required", ConfigManager.general().requireClientMod);
+        for (var player : source.getServer().getPlayerManager().getPlayerList()) {
+            field(source, player.getName().getString(), dev.frigidus.network.ServerClientHandshake.describe(player));
+        }
         return 1;
     }
 

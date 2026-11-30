@@ -15,15 +15,10 @@ public final class InsulationSyncPacket {
     }
 
     public static PacketByteBuf encode(InsulationConfig config) {
-        dev.frigidus.Frigidus.LOGGER.info(
-                "Sending insulation: boots={}, default={}, multiplier={}, rules={}",
-                config.items.get("minecraft:leather_boots"),
-                config.defaultArmorInsulation,
-                config.insulationMultiplier,
-                config.nbtRules.size()
-        );
 
-        String json = GSON.toJson(config);
+        var wire = GSON.toJsonTree(config).getAsJsonObject();
+        wire.addProperty("configVersion", 1);
+        String json = GSON.toJson(wire);
         if (json.length() > MAX_JSON_LENGTH) {
             throw new IllegalArgumentException("Insulation configuration is too large to synchronize");
         }
@@ -48,13 +43,6 @@ public final class InsulationSyncPacket {
         InsulationConfig config = GSON.fromJson(json, InsulationConfig.class);
         ConfigValidator.validate(config);
 
-        dev.frigidus.Frigidus.LOGGER.info(
-                "Received insulation: boots={}, default={}, multiplier={}, rules={}",
-                config.items.get("minecraft:leather_boots"),
-                config.defaultArmorInsulation,
-                config.insulationMultiplier,
-                config.nbtRules.size()
-        );
         return config;
     }
 }

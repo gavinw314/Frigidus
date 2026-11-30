@@ -63,7 +63,7 @@ Potion effects and hypothermia damage are disabled by default but can be enabled
 | Fabric API | Compatible with Minecraft 1.20.1 |
 | Java | 17 or newer |
 
-Frigidus must be installed on both the client and server when playing multiplayer. Trinkets is optional.
+Frigidus is required on the server; clients are optional by default. Enable `requireClientMod` in `general.json` to require a client supporting the v0.3.0 login handshake. `requireCompatibleClientVersion` checks the networking protocol rather than the exact release. Trinkets is optional.
 
 ## Configuration
 
@@ -101,6 +101,7 @@ Reload config changes using:
 | Command | Description |
 | --- | --- |
 | `/frigidus status` | Display server system status |
+| `/frigidus status clients` | Display connected client compatibility (operator only) |
 | `/frigidus debug` | Display detailed temperature diagnostics |
 | `/frigidus temperature get <players>` | Display selected players' warmth |
 | `/frigidus temperature set <value> [players]` | Set player warmth |
@@ -152,3 +153,14 @@ Frigidus is licensed under the [MIT License](LICENSE).
 You are free to use, modify, and redistribute Frigidus in accordance with the license terms.
 
 Frigidus may be included in modpacks.
+
+### v0.3.0 configuration
+
+Configuration schema 2 automatically migrates schema 1 files, saves a `.bak` copy, and preserves existing values. Future schema versions are rejected rather than overwritten.
+
+- `general.json`: `requireClientMod` (false), `requireCompatibleClientVersion` (true), `logClientHandshakes` (false), `missingClientModMessage`, `incompatibleClientMessage`. Clients without the new login handshake (including v0.2.0) cannot join when required. Settings apply to new connections. Client identity is self-reported, not anti-cheat verification.
+- `environment.json`: `consumables.enabled` and `consumables.items` (item IDs to warmth percentage points); `sleeping.enabled` and `sleeping.warmthRestoration`. Both features are disabled by default. Sleep restoration occurs when the server wakes sleepers after a completed sleep cycle.
+- `punishments.json`: `notifications.enabled` (false), `cooldownTicks` (600), `notifyOnRecovery` (false). Notices are rate-limited and delivered through the action bar.
+- `client.json`: `insulationTooltips` and `coldNotifications` (both true). Tooltips use synchronized server settings when available, or local settings otherwise. Local values on remote servers are labeled as unverified estimates.
+
+`/frigidus status clients` reports the client version and protocol when available; older clients may be detected by their existing temperature channel but their version cannot be verified.

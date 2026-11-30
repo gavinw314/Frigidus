@@ -13,6 +13,8 @@ public final class ConfigValidator {
     public static void validate(GeneralConfig config) {
         requireObject("general", config);
         validateVersion("general", config.configVersion);
+        requireString("general.missingClientModMessage", config.missingClientModMessage);
+        requireString("general.incompatibleClientMessage", config.incompatibleClientMessage);
 
         range("general.updateIntervalTicks",
                 config.updateIntervalTicks, 1, 1200);
@@ -48,6 +50,15 @@ public final class ConfigValidator {
     public static void validate(EnvironmentConfig config) {
         requireObject("environment", config);
         validateVersion("environment", config.configVersion);
+        requireObject("environment.consumables", config.consumables);
+        requireObject("environment.consumables.items", config.consumables.items);
+        config.consumables.items.forEach((id, amount) -> {
+            ConfigSyntaxValidator.identifier("environment.consumables.items", id);
+            requireObject(id, amount);
+            range(id, amount, 0, 100);
+        });
+        requireObject("environment.sleeping", config.sleeping);
+        range("environment.sleeping.warmthRestoration", config.sleeping.warmthRestoration, 0, 100);
 
         requireObject("environment.biome", config.biome);
         requireObject("environment.weather", config.weather);
@@ -265,6 +276,8 @@ public final class ConfigValidator {
     public static void validate(PunishmentConfig config) {
         requireObject("punishments", config);
         validateVersion("punishments", config.configVersion);
+        requireObject("punishments.notifications", config.notifications);
+        range("punishments.notifications.cooldownTicks", config.notifications.cooldownTicks, 0, 72000);
 
         range("punishments.recoveryHysteresis",
                 config.recoveryHysteresis, 0, 100);
@@ -406,7 +419,7 @@ public final class ConfigValidator {
 
     public static void validateVersion(String path, int version) {
         require(
-                version == 1,
+                version == 1 || version == 2,
                 path + ".configVersion",
                 "unsupported configuration version: " + version
         );

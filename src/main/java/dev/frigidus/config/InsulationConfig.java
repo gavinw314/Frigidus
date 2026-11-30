@@ -7,7 +7,7 @@ import java.util.Map;
 
 public final class InsulationConfig {
 
-    public int configVersion = 1;
+    public int configVersion = 2;
 
     public boolean enabled = true;
     public boolean enableExternalEquipmentProviders = true;

@@ -6,12 +6,28 @@ import java.util.Map;
 
 public final class EnvironmentConfig {
 
-    public int configVersion = 1;
+    public int configVersion = 2;
 
     public BiomeConfig biome = new BiomeConfig();
     public WeatherConfig weather = new WeatherConfig();
     public TimeConfig time = new TimeConfig();
     public WaterConfig water = new WaterConfig();
+
+    public ConsumablesConfig consumables = new ConsumablesConfig();
+    public SleepingConfig sleeping = new SleepingConfig();
+
+    public static final class ConsumablesConfig {
+        public boolean enabled = false;
+        public Map<String, Double> items = new LinkedHashMap<>(Map.of(
+                "minecraft:mushroom_stew", 10.0,
+                "minecraft:rabbit_stew", 15.0,
+                "minecraft:beetroot_soup", 10.0));
+    }
+
+    public static final class SleepingConfig {
+        public boolean enabled = false;
+        public double warmthRestoration = 25.0;
+    }
 
     public static final class BiomeConfig {
 

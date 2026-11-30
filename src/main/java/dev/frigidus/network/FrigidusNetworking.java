@@ -13,6 +13,10 @@ public final class FrigidusNetworking {
     public static final Identifier INSULATION_SYNC =
             new Identifier(Frigidus.MOD_ID, "insulation_sync");
 
+    public static final Identifier LOGIN_HELLO = new Identifier(Frigidus.MOD_ID, "login_hello");
+    public static final Identifier CLIENT_HELLO = new Identifier(Frigidus.MOD_ID, "client_hello");
+    public static final Identifier COLD_NOTICE = new Identifier(Frigidus.MOD_ID, "cold_notice");
+
     private FrigidusNetworking() {
     }
 }

@@ -38,6 +38,7 @@ public class Frigidus implements ModInitializer {
 
 		TemperatureTicker.register();
 		PunishmentTicker.register();
+		dev.frigidus.network.ServerClientHandshake.register();
 		ServerTemperatureSync.register();
 		ServerInsulationSync.register();
 
