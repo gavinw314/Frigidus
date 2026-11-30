@@ -4,14 +4,12 @@
 
 <h1 align="center">Frigidus</h1>
 
-A highly configurable cold survival system for Minecraft (Fabric).
+A highly configurable temperature system designed to make cold environments more challenging without being annoying.
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green)
 ![Fabric](https://img.shields.io/badge/Mod_Loader-Fabric-blue)
 ![Java](https://img.shields.io/badge/Java-17%2B-orange)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
-
-Frigidus is a HIGHLY configurable temperature system designed to make cold environments more challenging without being annoying.
 
 ### Temperature
 
@@ -101,7 +99,7 @@ Reload config changes using:
 | Command | Description |
 | --- | --- |
 | `/frigidus status` | Display server system status |
-| `/frigidus status clients` | Display connected client compatibility (operator only) |
+| `/frigidus status clients` | Display connected client versions |
 | `/frigidus debug` | Display detailed temperature diagnostics |
 | `/frigidus temperature get <players>` | Display selected players' warmth |
 | `/frigidus temperature set <value> [players]` | Set player warmth |
@@ -144,7 +142,7 @@ Default configuration includes rules for armor from:
 
 Developed by **Gavinw314 (BedrockBreaker7)**.
 
-Frigidus includes code and textures derived from Thermite by sparkierkan7, distributed under the MIT License.
+Frigidus includes code and textures derived from [Thermite](https://github.com/Sparkierkan7/thermite_mod) by sparkierkan7, distributed under the MIT License.
 
 ## License
 
