@@ -109,6 +109,7 @@ public final class InsulationConfig {
         public GroundInsulationConfig() {
             blocks.put("#minecraft:wool", 4.0);
             blocks.put("#minecraft:wool_carpets", 4.0);
+            blocks.put("#minecraft:carpets", 4.0);
             blocks.put("minecraft:moss_carpet", 2.0);
         }
     }
