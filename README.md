@@ -151,14 +151,4 @@ Frigidus is licensed under the [MIT License](LICENSE).
 You are free to use, modify, and redistribute Frigidus in accordance with the license terms.
 
 Frigidus may be included in modpacks.
-
-### v0.3.0 configuration
-
-Configuration schema 2 automatically migrates schema 1 files, saves a `.bak` copy, and preserves existing values. Future schema versions are rejected rather than overwritten.
-
-- `general.json`: `requireClientMod` (false), `requireCompatibleClientVersion` (true), `logClientHandshakes` (false), `missingClientModMessage`, `incompatibleClientMessage`. Clients without the new login handshake (including v0.2.0) cannot join when required. Settings apply to new connections. Client identity is self-reported, not anti-cheat verification.
-- `environment.json`: `consumables.enabled` and `consumables.items` (item IDs to warmth percentage points); `sleeping.enabled` and `sleeping.warmthRestoration`. Both features are disabled by default. Sleep restoration occurs when the server wakes sleepers after a completed sleep cycle.
-- `punishments.json`: `notifications.enabled` (false), `cooldownTicks` (600), `notifyOnRecovery` (false). Notices are rate-limited and delivered through the action bar.
-- `client.json`: `insulationTooltips` and `coldNotifications` (both true). Tooltips use synchronized server settings when available, or local settings otherwise. Local values on remote servers are labeled as unverified estimates.
-
 `/frigidus status clients` reports the client version and protocol when available; older clients may be detected by their existing temperature channel but their version cannot be verified.
