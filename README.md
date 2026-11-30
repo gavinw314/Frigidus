@@ -61,7 +61,7 @@ Potion effects and hypothermia damage are disabled by default but can be enabled
 | Fabric API | Compatible with Minecraft 1.20.1 |
 | Java | 17 or newer |
 
-Frigidus is required on the server; clients are optional by default. Enable `requireClientMod` in `general.json` to require a client supporting the v0.3.0 login handshake. `requireCompatibleClientVersion` checks the networking protocol rather than the exact release. Trinkets is optional.
+Frigidus is required on the server; clients are optional by default. Trinkets is optional.
 
 ## Configuration
 
@@ -151,4 +151,3 @@ Frigidus is licensed under the [MIT License](LICENSE).
 You are free to use, modify, and redistribute Frigidus in accordance with the license terms.
 
 Frigidus may be included in modpacks.
-`/frigidus status clients` reports the client version and protocol when available; older clients may be detected by their existing temperature channel but their version cannot be verified.
