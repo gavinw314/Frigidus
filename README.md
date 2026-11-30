@@ -56,9 +56,9 @@ Potion effects and hypothermia damage are disabled by default but can be enabled
 
 | Dependency | Requirement |
 | --- | --- |
-| Minecraft | 1.20.1 |
+| Minecraft | 1.20.1 - 1.20.4 |
 | Fabric Loader | 0.19.5 or newer |
-| Fabric API | Compatible with Minecraft 1.20.1 |
+| Fabric API | Compatible with Minecraft 1.20.1-1.20.4 |
 | Java | 17 or newer |
 
 Frigidus is required on the server; clients are optional by default. Trinkets is optional.

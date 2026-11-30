@@ -81,7 +81,7 @@ public final class AttributePunishmentHandler {
         }
 
         for (Map.Entry<UUID, EntityAttribute> entry
-                : state.getAppliedAttributes().entrySet()) {
+                : new HashMap<>(state.getAppliedAttributes()).entrySet()) {
 
             DesiredModifier wanted = desired.get(entry.getKey());
 
@@ -115,12 +115,6 @@ public final class AttributePunishmentHandler {
                     instance.getModifier(modifierId);
 
             if (existing != null) {
-                if (!existing.getName().equals(
-                        wanted.modifier().getName())) {
-                    state.untrackAttribute(modifierId);
-                    continue;
-                }
-
                 if (Double.compare(
                         existing.getValue(),
                         wanted.modifier().getValue()
@@ -180,8 +174,7 @@ public final class AttributePunishmentHandler {
         EntityAttributeModifier existing =
                 instance.getModifier(modifierId);
 
-        if (existing != null
-                && existing.getName().startsWith("frigidus:")) {
+        if (existing != null) {
             instance.removeModifier(modifierId);
         }
     }
