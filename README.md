@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/main/resources/assets/frigidus/icon.png" alt="Frigidus Logo" width="128">
+  <img src="src/main/resources/assets/frigidus/rounded-icon.png" alt="Frigidus Logo" width="128">
 </p>
 
 <h1 align="center">Frigidus</h1>
