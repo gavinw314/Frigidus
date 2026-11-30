@@ -6,7 +6,6 @@
 
 A highly configurable temperature system designed to make cold environments more challenging without being annoying.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green)
 ![Fabric](https://img.shields.io/badge/Mod_Loader-Fabric-blue)
 ![Java](https://img.shields.io/badge/Java-17%2B-orange)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
