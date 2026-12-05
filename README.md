@@ -151,21 +151,3 @@ Frigidus is licensed under the [MIT License](LICENSE).
 You are free to use, modify, and redistribute Frigidus in accordance with the license terms.
 
 Frigidus may be included in modpacks.
-
-### Food Effect Warmth (v0.3.2)
-
-Eating food that grants a configured status effect can restore warmth, independently
-of the optional item-based food warmth system. Edit `environment.json` under
-`consumables.effects` to set warmth points per effect, or set
-`consumables.effectsEnabled` to `false`. By default, Satisfaction, Nourishment,
-Comfort, and Hot Heart each restore 100 warmth points. For foods granting multiple
-matching effects, only the largest effect bonus is applied. The system checks declared food effects and effect application during consumption,
-including effects that are already active when the food is eaten. Effects from other
-sources outside consumption do not grant warmth.
-
-Config backups from resets and schema updates are saved in `config/frigidus/backups/`.
-Legacy migration backups left alongside active configs are moved there on startup.
-Client and server compatibility for this release uses Frigidus v0.3.2 and
-network protocol 3.
-
-Food warmth tooltips use server-synchronized configuration. Foods with custom effect application outside the declared food component can be listed explicitly in `consumables.items` to display a tooltip. Existing configuration values are preserved; update them to 100 to restore full warmth.
