@@ -26,7 +26,6 @@ public final class InsulationTooltip {
         ItemTooltipCallback.EVENT.register((stack, context, lines) -> {
             if (!dev.frigidus.client.config.ClientConfigManager.get().insulationTooltips) return;
             InsulationConfig config = ClientInsulationSync.current();
-            boolean localEstimate = config == null && !net.minecraft.client.MinecraftClient.getInstance().isInSingleplayer();
             if (config == null) {
                 config = dev.frigidus.config.ConfigManager.insulation();
             }
@@ -34,12 +33,8 @@ public final class InsulationTooltip {
                 return;
             }
 
-            int before = lines.size();
             addEquipmentInsulation(stack, config, lines);
             addGroundInsulation(stack, config, lines);
-            if (localEstimate && lines.size() > before) {
-                lines.add(Text.literal("Frigidus: local estimate (not server verified)").formatted(Formatting.GRAY));
-            }
         });
     }
 

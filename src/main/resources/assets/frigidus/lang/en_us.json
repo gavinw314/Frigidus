@@ -4,5 +4,7 @@
   "tooltip.frigidus.ground_insulation": "+%s Insulation",
   "death.attack.frigidus.hypothermia": "%1$s succumbed to hypothermia",
   "death.attack.frigidus.hypothermia.player": "%1$s succumbed to hypothermia whilst fighting %2$s",
-  "tooltip.frigidus.ground_header": "While standing on:"
+  "tooltip.frigidus.ground_header": "While standing on:",
+  "tooltip.frigidus.food_warmth": "+%s%% Warmth",
+  "tooltip.frigidus.food_warmth_possible": "Up to +%s%% Warmth"
 }

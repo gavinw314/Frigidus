@@ -2,6 +2,7 @@ package dev.frigidus.network;
 
 import dev.frigidus.Frigidus;
 import dev.frigidus.config.ConfigManager;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.network.PacketByteBuf;
@@ -15,7 +16,16 @@ public final class ServerClientHandshake {
     private static final Map<UUID, ClientInfo> CLIENTS = new HashMap<>();
 
     private record ClientInfo(int protocol, String version) {
-        boolean compatible() { return protocol == FrigidusNetworking.PROTOCOL_VERSION; }
+        boolean compatible() {
+            String serverVersion = FabricLoader.getInstance()
+                    .getModContainer(Frigidus.MOD_ID)
+                    .orElseThrow()
+                    .getMetadata()
+                    .getVersion()
+                    .getFriendlyString();
+            return protocol == FrigidusNetworking.PROTOCOL_VERSION
+                    && version.equals(serverVersion);
+        }
     }
 
     private static ClientInfo read(PacketByteBuf buffer) {

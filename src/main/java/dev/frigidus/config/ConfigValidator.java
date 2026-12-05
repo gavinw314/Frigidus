@@ -57,6 +57,12 @@ public final class ConfigValidator {
             requireObject(id, amount);
             range(id, amount, 0, 100);
         });
+        requireObject("environment.consumables.effects", config.consumables.effects);
+        config.consumables.effects.forEach((id, amount) -> {
+            ConfigSyntaxValidator.identifier("environment.consumables.effects", id);
+            requireObject(id, amount);
+            range("environment.consumables.effects." + id, amount, 0, 100);
+        });
         requireObject("environment.sleeping", config.sleeping);
         range("environment.sleeping.warmthRestoration", config.sleeping.warmthRestoration, 0, 100);
 

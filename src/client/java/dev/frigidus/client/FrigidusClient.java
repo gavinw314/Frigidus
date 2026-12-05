@@ -28,6 +28,8 @@ public class FrigidusClient implements ClientModInitializer {
 		ClientTemperatureSync.register();
 		ClientInsulationSync.register();
 		InsulationTooltip.register();
+		dev.frigidus.client.network.ClientFoodWarmthSync.register();
+		dev.frigidus.client.tooltip.FoodWarmthTooltip.register();
 
 		ClientDebugCommand.register();
 		ClientConfigCommands.register();		ClientUtilityCommands.register();

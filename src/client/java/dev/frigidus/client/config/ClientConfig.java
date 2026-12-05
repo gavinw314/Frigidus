@@ -4,6 +4,7 @@ public final class ClientConfig {
 
     public int configVersion = 2;
     public boolean insulationTooltips = true;
+    public boolean foodWarmthTooltips = true;
     public boolean coldNotifications = true;
 
     public HudConfig hud = new HudConfig();

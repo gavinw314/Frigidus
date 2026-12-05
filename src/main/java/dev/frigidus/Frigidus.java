@@ -41,6 +41,7 @@ public class Frigidus implements ModInitializer {
 		dev.frigidus.network.ServerClientHandshake.register();
 		ServerTemperatureSync.register();
 		ServerInsulationSync.register();
+		dev.frigidus.network.ServerFoodWarmthSync.register();
 
 		LOGGER.info("Frigidus initialized successfully");
 	}}

@@ -9,10 +9,7 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Set;
-import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -23,8 +20,6 @@ public final class ConfigReset {
             .disableHtmlEscaping()
             .create();
 
-    private static final DateTimeFormatter TIMESTAMP_FORMAT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
     private static final Set<String> ALLOWED_FILES = Set.of(
             "general.json",
@@ -77,7 +72,7 @@ public final class ConfigReset {
             );
 
             if (!Files.notExists(path)) {
-                backup = createBackup(path);
+                backup = ConfigBackup.create(path);
             }
 
             replaceFile(temporary, path);
@@ -91,31 +86,6 @@ public final class ConfigReset {
         } finally {
             Files.deleteIfExists(temporary);
         }
-    }
-
-    private static Path createBackup(
-            Path original
-    ) throws IOException {
-        Path directory = ConfigManager.getConfigDirectory()
-                .resolve("backups");
-
-        Files.createDirectories(directory);
-
-        String timestamp = LocalDateTime.now()
-                .format(TIMESTAMP_FORMAT);
-
-        String backupName = original.getFileName()
-                + "."
-                + timestamp
-                + "."
-                + UUID.randomUUID()
-                + ".bak";
-
-        Path backup = directory.resolve(backupName);
-
-        Files.copy(original, backup);
-
-        return backup;
     }
 
     private static void replaceFile(

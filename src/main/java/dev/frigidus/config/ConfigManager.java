@@ -84,6 +84,11 @@ public final class ConfigManager {
     }
 
     private static ConfigSnapshot loadAll() throws IOException {
+        try {
+            ConfigBackup.organizeLegacy();
+        } catch (IOException exception) {
+            Frigidus.LOGGER.warn("Unable to organize legacy Frigidus backups", exception);
+        }
         GeneralConfig general = loadFile(
                 "general.json",
                 GeneralConfig.class,
@@ -188,16 +193,24 @@ public final class ConfigManager {
             int version = original.has("configVersion") ? original.get("configVersion").getAsInt() : 1;
             ConfigValidator.validateVersion(filename, version);
             validator.accept(config);
+            JsonObject updatedJson = original.deepCopy();
+            fillMissing(updatedJson, GSON.toJsonTree(config).getAsJsonObject());
+            if (filename.equals("general.json")
+                    && updatedJson.has("missingClientModMessage")
+                    && updatedJson.get("missingClientModMessage").getAsString()
+                            .equals("This server requires Frigidus (v0.3.1 or newer). https://github.com/gavinw314/Frigidus/releases")) {
+                updatedJson.addProperty("missingClientModMessage",
+                        "This server requires Frigidus v0.3.2. https://github.com/gavinw314/Frigidus/releases");
+            }
             if (version == 1) {
-                JsonObject migrated = original.deepCopy();
-                fillMissing(migrated, GSON.toJsonTree(config).getAsJsonObject());
-                migrated.addProperty("configVersion", 2);
-                T updated = GSON.fromJson(migrated, type);
+                updatedJson.addProperty("configVersion", 2);
+            }
+            if (!updatedJson.equals(original)) {
+                T updated = GSON.fromJson(updatedJson, type);
                 validator.accept(updated);
-                Path backup = Files.createTempFile(path.getParent(), filename + ".v1-", ".bak");
-                Files.copy(path, backup, StandardCopyOption.REPLACE_EXISTING);
-                writeNewFile(path, migrated);
-                Frigidus.LOGGER.info("Migrated {} to schema 2; backup: {}", filename, backup);
+                Path backup = ConfigBackup.create(path);
+                writeNewFile(path, updatedJson);
+                Frigidus.LOGGER.info("Updated {} configuration; backup: {}", filename, backup);
                 return updated;
             }
             return config;

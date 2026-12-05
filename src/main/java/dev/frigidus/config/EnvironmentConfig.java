@@ -17,11 +17,17 @@ public final class EnvironmentConfig {
     public SleepingConfig sleeping = new SleepingConfig();
 
     public static final class ConsumablesConfig {
-        public boolean enabled = false;
+        public boolean enabled = true;
         public Map<String, Double> items = new LinkedHashMap<>(Map.of(
-                "minecraft:mushroom_stew", 10.0,
-                "minecraft:rabbit_stew", 15.0,
-                "minecraft:beetroot_soup", 10.0));
+                "minecraft:mushroom_stew", 100.0,
+                "minecraft:rabbit_stew", 100.0,
+                "minecraft:beetroot_soup", 100.0));
+        public boolean effectsEnabled = true;
+        public Map<String, Double> effects = new LinkedHashMap<>(Map.of(
+                "brewinandchewin:satisfaction", 100.0,
+                "farmersdelight:nourishment", 100.0,
+                "farmersdelight:comfort", 100.0,
+                "festive_delight:hot_heart", 100.0));
     }
 
     public static final class SleepingConfig {
